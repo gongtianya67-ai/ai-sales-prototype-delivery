@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>批量调试 · AI 销售</title><link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../shared-navigation/navigation.css">
+<body>
+<nav class="shared-nav" data-shared-nav="batch" aria-label="主导航"></nav>
+<main>
+<header class="hero"><div class="top">项目后台 / 策略配置 / 批量调试 <span>demo@agentos</span></div><h1>批量调试</h1><p>用数据集评测当前项目正在运行的工作流，查看通过率和用例执行记录。</p></header>
+<section class="panel" aria-labelledby="tasks-title">
+<header class="panel-head"><div><h2 id="tasks-title">评测任务</h2><p>上传 JSON 创建任务，后台和 MCP 发起的任务在这里查看。</p></div><button class="primary" id="create">创建评测任务</button></header>
+<div class="filters"><input type="search" id="search" aria-label="搜索评测任务" placeholder="搜索任务、数据集或工作流"><select id="status" aria-label="任务状态"></select><select id="source" aria-label="任务来源"></select><button type="button" id="clear-filters">清空筛选</button></div>
+</section>
+<section class="panel task-list" aria-label="评测任务列表">
+<div class="table-scroll"><table aria-label="评测记录"><thead><tr id="columns"></tr></thead><tbody id="records"></tbody></table></div>
+<nav id="pagination" aria-label="分页" hidden></nav>
+</section>
+</main>
+<dialog id="create-dialog" class="modal" aria-labelledby="create-title">
+<header><h2 id="create-title">创建评测任务</h2><button type="button" class="close" aria-label="关闭" data-close>×</button></header>
+<form id="upload-form" novalidate>
+<div class="create-field"><label for="task-name">任务名称<span class="required">*</span></label>
+<div class="create-name"><input id="task-name" maxlength="100" required placeholder="请输入任务名称" aria-describedby="name-error"><span id="name-count" aria-hidden="true">0/100</span></div>
+<p id="name-error" role="alert"></p><p class="create-workflow">当前工作流：<strong id="workflow"></strong></p></div>
+<div class="create-field"><label for="file">评测数据集<span class="required">*</span></label>
+<label class="upload-zone" for="file">
+<input id="file" type="file" required accept=".json,application/json" aria-label="选择评测数据集" aria-describedby="file-help error">
+<img src="dataset-upload.png" width="36" height="36" alt="">
+<span id="file-prompt">将文件拖动到这，或者点击上传</span>
+<small id="file-help">选择一个JSON文件</small>
+</label><p id="error" role="alert"></p></div>
+<footer><button type="button" data-close>取消</button><button class="primary" type="submit">创建任务</button><button type="submit" id="simulate-create-failure">模拟创建失败</button></footer>
+</form></dialog>
+<dialog id="detail" class="drawer" aria-labelledby="detail-title"><header><div class="detail-header-copy"><div class="detail-title-group"><h2 id="detail-title"></h2><span id="detail-status" class="tag" hidden></span></div><p id="detail-workflow" hidden></p></div><button class="close" aria-label="关闭" data-close>×</button></header><div id="detail-body"></div><footer id="detail-footer"></footer></dialog>
+<dialog id="confirm" class="modal" aria-labelledby="confirm-title" aria-describedby="confirm-text"><header><h2 id="confirm-title">终止评测任务</h2></header><p id="confirm-text"></p><footer><button data-close autofocus>取消</button><button class="danger" id="confirm-action">确认终止</button></footer></dialog>
+<div id="message" role="status" popover="manual" hidden></div>
+<script src="config.js"></script><script src="app.js"></script>
+<script src="../shared-navigation/navigation.js"></script>
+</body></html>

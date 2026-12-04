@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能触达 · AI销售</title>
+  <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="../shared-navigation/navigation.css">
+</head>
+<body>
+  <div class="layout" id="workspace">
+    <nav class="shared-nav" data-shared-nav="outreach" aria-label="主导航"></nav>
+    <main class="outreach">
+      <header class="hero">
+        <div class="topline"><span id="breadcrumb"></span><span class="account"><img src="./assets/imgImage47.png" alt="">天涯</span></div>
+        <nav class="section-tabs view-tabs" aria-label="智能触达导航">
+          <button type="button" data-view="config" aria-pressed="true">SOP 配置</button>
+          <button type="button" data-view="statistics" aria-pressed="false">SOP 执行统计</button>
+        </nav>
+        <h1 id="page-title"></h1>
+        <p>支持按天、按周次和星期，或在任务触发后延迟发送。每条规则按顺序发送配置好的内容。</p>
+      </header>
+      <section class="outreach-toolbar" aria-label="SOP 操作">
+        <form class="search-box" role="search">
+          <img src="./assets/imgFrame11.svg" alt="">
+          <input id="search" type="search">
+        </form>
+        <div class="toolbar-actions"><button id="create-task" class="button button-secondary" type="button">新增单次 SOP</button>
+        <button id="create" class="button button-primary" type="button"><img src="./assets/imgOutlinePlus.svg" alt=""><span></span></button></div>
+      </section>
+      <section class="listing" aria-label="SOP 列表">
+        <div class="table-scroll"><table><colgroup id="columns"></colgroup><thead><tr id="headers"></tr></thead><tbody id="records"></tbody></table></div>
+      </section>
+      <nav id="pagination" aria-label="分页"></nav>
+      <section id="statistics" class="statistics-panel" aria-label="SOP 执行统计" hidden>
+        <div class="statistics-toolbar">
+          <div class="statistics-filters">
+            <div class="stats-audience"><span>进粉人数</span><div><strong id="stats-audience"></strong> 人</div></div>
+            <div class="stats-dates" role="group" aria-labelledby="stats-date-label"><span id="stats-date-label">进粉日期</span>
+              <input type="date" id="stats-from" aria-label="进粉开始日期"><span>至</span>
+              <input type="date" id="stats-to" aria-label="进粉结束日期">
+            </div>
+            <label class="stats-search-label"><span class="search-box">
+              <img src="./assets/imgFrame11.svg" alt="">
+              <input type="search" id="stats-search" aria-label="搜索 SOP 名称" placeholder="搜索 SOP 名称">
+            </span></label>
+          </div>
+        </div>
+        <div id="stats-results"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="scrim" hidden></div>
+  <section class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <header class="drawer-header">
+      <h1 id="drawer-title">新建定时触达SOP</h1>
+      <button class="icon-button drawer-close" type="button" aria-label="关闭抽屉">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+      </button>
+    </header>
+
+    <nav class="section-tabs editor-tabs" aria-label="SOP 配置内容">
+      <button type="button" data-tab="basic">基本信息</button>
+      <button type="button" data-tab="rules"><span>触达规则(<span id="rule-count-tab">1</span>)</span></button>
+    </nav>
+
+    <div class="drawer-body">
+      <form id="basic-panel">
+        <div class="sop-basic-field">
+          <label for="sop-name">SOP名称<span class="required">*</span></label>
+          <div class="sop-name-wrap"><input class="text-input" id="sop-name" maxlength="100" required placeholder="建议使用具体销售场景命名，例如&quot;价格异议处理&quot;。"><span id="sop-name-count" aria-hidden="true">0/100</span></div>
+        </div>
+        <div class="sop-basic-field">
+          <label for="sop-description">SOP描述<span class="required">*</span></label>
+          <textarea class="textarea" id="sop-description" rows="4" maxlength="1000" required placeholder="描述用户消息、销售阶段或风险场景，方便工作流匹配。"></textarea>
+          <span id="sop-description-count" aria-hidden="true">0/1000</span>
+        </div>
+        <div class="sop-basic-options">
+          <div class="sop-basic-field"><label for="sop-type">SOP类型<span class="required">*</span></label>
+            <select class="text-input" id="sop-type"><option value="single">单聊SOP</option><option value="group">群SOP</option></select></div>
+          <div class="sop-basic-field"><label for="sop-trigger">触达类型<span class="required">*</span></label>
+            <select class="text-input" id="sop-trigger"><option value="daily">每日触达</option><option value="weekly">每周触达</option><option value="delay">延迟触达</option></select></div>
+        </div>
+      </form>
+      <div id="rules-panel">
+      <p id="schedule-hint" class="task-hint"></p>
+      <div id="rules-root"></div>
+      <button id="add-rule" class="button button-dashed add-rule" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新增规则
+      </button>
+    </div>
+
+    </div>
+    <footer class="drawer-footer">
+      <button class="button button-secondary" id="cancel" type="button">取消</button>
+      <button class="button button-primary" id="save" type="button">保存并启用</button>
+    </footer>
+  </section>
+
+  <dialog id="task-drawer" class="task-drawer" aria-labelledby="task-title">
+    <header class="task-header"><h2 id="task-title"></h2><button type="button" class="icon-button task-close" aria-label="关闭">×</button></header>
+    <div id="task-body" class="task-body"></div>
+    <footer class="task-footer">
+      <button type="button" class="button button-secondary button-secondary-filled task-close">关闭</button>
+      <div id="wizard-actions" hidden>
+        <button type="button" class="button button-secondary button-secondary-filled" id="wizard-back">取消</button>
+        <button type="submit" class="button button-primary" id="wizard-next" form="wizard-form">下一步</button>
+      </div>
+    </footer>
+  </dialog>
+  <dialog id="audience-drawer" class="task-drawer audience-drawer" aria-labelledby="audience-title">
+    <header class="task-header">
+      <h2 id="audience-title">用户名单</h2>
+      <button type="button" class="icon-button" data-audience-close aria-label="关闭名单">×</button>
+    </header>
+    <div id="audience-body" class="task-body audience-body"></div>
+    <footer class="task-footer">
+      <button type="button" class="button button-secondary button-secondary-filled" data-audience-close>关闭</button>
+    </footer>
+  </dialog>
+  <dialog id="wizard-picker" class="task-overlay wizard-picker" aria-labelledby="wizard-picker-title"></dialog>
+  <dialog id="task-overlay" class="task-overlay"></dialog>
+  <input id="image-picker" type="file" accept="image/*" hidden>
+  <div id="menu-layer"></div>
+  <div id="modal-layer"></div>
+  <div id="message-host" class="message-host" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./assets/trigger-date-picker.js"></script>
+  <script src="./app.js"></script>
+<script src="../shared-navigation/navigation.js"></script>
+</body>
+</html>

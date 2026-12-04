@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 销售 · 原型批注</title>
+<style>
+body { margin: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); font: 14px system-ui, sans-serif; }
+nav { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #e5e5e5; }
+nav strong { margin-right: 8px; }
+a { color: #333; text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+a[aria-current] { color: #0958d9; background: #e8f2ff; font-weight: 600; }
+iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<nav aria-label="批注原型">
+  <strong>AI 销售 · 原型批注</strong>
+  <a href="#outreach">智能触达</a>
+  <a href="#batch">批量调试</a>
+</nav>
+<iframe id="prototype" title="智能触达批注版" src="scheduled-outreach/smart-outreach-v1.4-annotated.html"></iframe>
+<script>
+const frame = document.querySelector('#prototype');
+function showModule() {
+  const hash = location.hash === '#batch' ? '#batch' : '#outreach';
+  const batch = hash === '#batch';
+  const source = batch ? 'batch-debug/index-annotated.html' : 'scheduled-outreach/smart-outreach-v1.4-annotated.html';
+  if (frame.getAttribute('src') !== source) frame.src = source;
+  frame.title = batch ? '批量调试批注版' : '智能触达批注版';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hash === hash) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', showModule);
+showModule();
+</script>
+</body>
+</html>
